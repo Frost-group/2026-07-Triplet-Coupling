@@ -18,6 +18,11 @@ set border lw 1
 set grid noxtics
 unset key
 
+# Tick label size and offsets (keep tick labels clear of axis labels)
+set tics font ',32'
+set xtics offset 0,-0.7
+set ytics offset -0.7,0
+
 # Original colour styling:
 # ESID = red crosses, weighted V_1p = green filled upright triangles,
 # V_2p = pale-orange filled inverted triangles, V_tot = blue filled circles.
@@ -64,58 +69,69 @@ ht(x) = exp(log_ht(x))
 a_ht = log(0.003); b_ht = -2.0
 fit [4.4:5.2] log_ht(x) 'ethene_separation.txt' using 1:(log($12)) via a_ht,b_ht
 
-# Enlarged subplot area: reduced outer margins and inter-panel spacing.
-set multiplot layout 2,2 rowsfirst margins 0.08,0.96,0.10,0.98 spacing 0.07,0.09
+# Larger outer margins and inter-panel spacing leave room for size-32 text.
+set multiplot layout 2,2 rowsfirst margins 0.135,0.97,0.135,0.98 spacing 0.12,0.15
 
+# ---- Panel 1: naphthalene ----
 set label 1 'naphthalene' at graph 0.98,0.96 right font ',24'
 set label 2 sprintf('ESID: {/Symbol b}=%.2f Å^{-1}', -b_ne) at graph 0.98,0.88 right font ',24'
 set label 3 sprintf('V_{tot}: {/Symbol b}=%.2f Å^{-1}', -b_nt) at graph 0.98,0.81 right font ',24'
-set xlabel 'r / Å' font ',27'; set ylabel 'Coupling / eV' font ',27'
-plot 'naphthalene_separation.txt' using 1:2 with linespoints pt 2 ps  3.0 lw 1.5 lc rgb '#ff0000' notitle, \
-     'naphthalene_separation.txt' using 1:11 with linespoints pt 9 ps 3.0 lw 1.5 lc rgb '#66a061' notitle, \
-     'naphthalene_separation.txt' using 1:4 with linespoints pt 11 ps 3.0 lw 1.5 lc rgb '#f6d28a' notitle, \
-     'naphthalene_separation.txt' using 1:12 with linespoints pt 7 ps 3.0 lw 1.5 lc rgb '#0000ff' notitle, \
+set xlabel 'Separation / Å' font ',32' offset 0,-2
+set ylabel 'Coupling / eV' font ',32' offset -5.5,0
+plot 'naphthalene_separation.txt' using 1:2 with lines lw 1.5 lc rgb '#ff0000' notitle, \
+     'naphthalene_separation.txt' using 1:11 with linespoints pt 9 ps 3.75 lw 1.5 lc rgb '#66a061' notitle, \
+     'naphthalene_separation.txt' using 1:4 with linespoints pt 11 ps 3.75 lw 1.5 lc rgb '#f6d28a' notitle, \
+     'naphthalene_separation.txt' using 1:12 with linespoints pt 7 ps 3.75 lw 1.5 lc rgb '#0000ff' notitle, \
      ne(x) with lines dt 2 lw 2.0 lc rgb '#ff0000' notitle, \
-     nt(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle
+     nt(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle, \
+     'naphthalene_separation.txt' using 1:2 with points pt 2 ps 3.75 lw 4 lc rgb '#ff0000' notitle
 unset label 1; unset label 2; unset label 3
 
+# ---- Panel 2: anthracene ----
 set label 1 'anthracene' at graph 0.98,0.96 right font ',24'
 set label 2 sprintf('ESID: {/Symbol b}=%.2f Å^{-1}', -b_ae) at graph 0.98,0.88 right font ',24'
 set label 3 sprintf('V_{tot}: {/Symbol b}=%.2f Å^{-1}', -b_at) at graph 0.98,0.81 right font ',24'
-set xlabel 'r / Å' font ',27'; set ylabel ''
-plot 'anthracene_separation.txt' using 1:2 with linespoints pt 2 ps  3.0 lw 1.5 lc rgb '#ff0000' notitle, \
-     'anthracene_separation.txt' using 1:11 with linespoints pt 9 ps 3.0 lw 1.5 lc rgb '#66a061' notitle, \
-     'anthracene_separation.txt' using 1:4 with linespoints pt 11 ps 3.0 lw 1.5 lc rgb '#f6d28a' notitle, \
-     'anthracene_separation.txt' using 1:12 with linespoints pt 7 ps 3.0 lw 1.5 lc rgb '#0000ff' notitle, \
+set xlabel 'Separation / Å' font ',32' offset 0,-2
+set ylabel '' offset -5.5,0
+plot 'anthracene_separation.txt' using 1:2 with lines lw 1.5 lc rgb '#ff0000' notitle, \
+     'anthracene_separation.txt' using 1:11 with linespoints pt 9 ps 3.75 lw 1.5 lc rgb '#66a061' notitle, \
+     'anthracene_separation.txt' using 1:4 with linespoints pt 11 ps 3.75 lw 1.5 lc rgb '#f6d28a' notitle, \
+     'anthracene_separation.txt' using 1:12 with linespoints pt 7 ps 3.75 lw 1.5 lc rgb '#0000ff' notitle, \
      ae(x) with lines dt 2 lw 2.0 lc rgb '#ff0000' notitle, \
-     at(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle
+     at(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle, \
+     'anthracene_separation.txt' using 1:2 with points pt 2 ps 3.75 lw 4 lc rgb '#ff0000' notitle
 unset label 1; unset label 2; unset label 3
 
+# ---- Panel 3: pentacene ----
 set label 1 'pentacene' at graph 0.98,0.96 right font ',24'
 set label 2 sprintf('ESID: {/Symbol b}=%.2f Å^{-1}', -b_pe) at graph 0.98,0.88 right font ',24'
 set label 3 sprintf('V_{tot}: {/Symbol b}=%.2f Å^{-1}', -b_pt) at graph 0.98,0.81 right font ',24'
-set xlabel 'r / Å' font ',27'; set ylabel 'Coupling / eV' font ',27'
-plot 'pentacene_separation.txt' using 1:2 with linespoints pt 2 ps 3.0 lw 1.5 lc rgb '#ff0000' notitle, \
-     'pentacene_separation.txt' using 1:11 with linespoints pt 9 ps 3.0 lw 1.5 lc rgb '#66a061' notitle, \
-     'pentacene_separation.txt' using 1:4 with linespoints pt 11 ps 3.0 lw 1.5 lc rgb '#f6d28a' notitle, \
-     'pentacene_separation.txt' using 1:12 with linespoints pt 7 ps 3.0 lw 1.5 lc rgb '#0000ff' notitle, \
+set xlabel 'Separation / Å' font ',32' offset 0,-2
+set ylabel 'Coupling / eV' font ',32' offset -5.5,0
+plot 'pentacene_separation.txt' using 1:2 with lines lw 1.5 lc rgb '#ff0000' notitle, \
+     'pentacene_separation.txt' using 1:11 with linespoints pt 9 ps 3.75 lw 1.5 lc rgb '#66a061' notitle, \
+     'pentacene_separation.txt' using 1:4 with linespoints pt 11 ps 3.75 lw 1.5 lc rgb '#f6d28a' notitle, \
+     'pentacene_separation.txt' using 1:12 with linespoints pt 7 ps 3.75 lw 1.5 lc rgb '#0000ff' notitle, \
      pe(x) with lines dt 2 lw 2.0 lc rgb '#ff0000' notitle, \
-     pt(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle
+     pt(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle, \
+     'pentacene_separation.txt' using 1:2 with points pt 2 ps 3.75 lw 4 lc rgb '#ff0000' notitle
 unset label 1; unset label 2; unset label 3
 
+# ---- Panel 4: ethene ----
 set xrange [2.8:6.1]
 set label 1 'ethene' at graph 0.98,0.96 right font ',24'
 set label 2 sprintf('ESID: {/Symbol b}=%.2f Å^{-1}', -b_he) at graph 0.98,0.88 right font ',24'
 set label 3 sprintf('V_{tot}: {/Symbol b}=%.2f Å^{-1}', -b_ht) at graph 0.98,0.81 right font ',24'
-set xlabel 'r / Å' font ',27'; set ylabel ''
-plot 'ethene_separation.txt' using 1:4 with linespoints pt 2 ps 3.0 lw 1.5 lc rgb '#ff0000' notitle, \
-     'ethene_separation.txt' using 1:11 with linespoints pt 9 ps 3.0 lw 1.5 lc rgb '#66a061' notitle, \
-     'ethene_separation.txt' using 1:3 with linespoints pt 11 ps 3.0 lw 1.5 lc rgb '#f6d28a' notitle, \
-     'ethene_separation.txt' using 1:12 with linespoints pt 7 ps 3.0 lw 1.5 lc rgb '#0000ff' notitle, \
+set xlabel 'Separation / Å' font ',32' offset 0,-2
+set ylabel '' offset -5.5,0
+plot 'ethene_separation.txt' using 1:4 with lines lw 1.5 lc rgb '#ff0000' notitle, \
+     'ethene_separation.txt' using 1:11 with linespoints pt 9 ps 3.75 lw 1.5 lc rgb '#66a061' notitle, \
+     'ethene_separation.txt' using 1:3 with linespoints pt 11 ps 3.75 lw 1.5 lc rgb '#f6d28a' notitle, \
+     'ethene_separation.txt' using 1:12 with linespoints pt 7 ps 3.75 lw 1.5 lc rgb '#0000ff' notitle, \
      he(x) with lines dt 2 lw 2.0 lc rgb '#ff0000' notitle, \
-     ht(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle
+     ht(x) with lines dt 2 lw 2.0 lc rgb '#0000ff' notitle, \
+     'ethene_separation.txt' using 1:4 with points pt 2 ps 3.75 lw 4 lc rgb '#ff0000' notitle
 unset label 1; unset label 2; unset label 3
 
 unset multiplot
 set output
-
